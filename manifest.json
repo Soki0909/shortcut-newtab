@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Shortcut New Tab",
+  "description": "新規タブをキーボードショートカットパネルに置換する",
+  "version": "1.0.0",
+  "permissions": ["tabs", "sessions", "storage"],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab/newtab.html"
+  }
+}

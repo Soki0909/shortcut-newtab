@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Tab</title>
+    <link rel="stylesheet" href="newtab.css" />
+  </head>
+  <body>
+    <!-- NTP のフォーカス奪取を防ぐ不可視アンカー -->
+    <div id="focus-anchor" tabindex="0" aria-hidden="true"></div>
+
+    <div class="page">
+      <!-- ヘッダー: ブランド（左） + 検索フォーム（右） -->
+      <header class="page-header">
+        <span class="brand">Shortcut New Tab</span>
+        <form
+          id="search-form"
+          class="search-form"
+          action="https://www.google.com/search"
+          method="get"
+        >
+          <input
+            id="search-input"
+            class="search-input"
+            name="q"
+            type="search"
+            placeholder="検索 (/ で入力)"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Google 検索"
+          />
+          <button class="search-btn" type="submit" aria-label="検索実行">🔍</button>
+        </form>
+      </header>
+
+      <!-- キーボードマップ -->
+      <main class="keyboard-section">
+        <div
+          id="keyboard-layout"
+          class="keyboard-layout"
+          role="group"
+          aria-label="キーボードショートカットマップ"
+        ></div>
+        <div class="keyboard-legend">
+          <span class="legend-hint">■ Q〜P: 閉じたタブ復元</span>
+          <span class="legend-shortcut">■ その他: カスタムショートカット</span>
+          <button id="btn-edit-mode" class="btn-edit-mode" type="button">✏ 編集</button>
+        </div>
+      </main>
+
+      <!-- ショートカット設定パネル（hidden） -->
+      <section id="edit-panel" class="edit-panel" hidden aria-label="ショートカット設定">
+        <div class="edit-panel-inner">
+          <h2 class="edit-panel-title">
+            キー <kbd id="edit-key-display" class="edit-key-badge">?</kbd> のショートカット設定
+          </h2>
+          <input id="edit-key" type="hidden" />
+          <div class="edit-form">
+            <div class="form-row">
+              <label class="form-label" for="edit-label">ラベル</label>
+              <input id="edit-label" class="form-input" type="text" placeholder="例: GitHub" />
+            </div>
+            <div class="form-row">
+              <label class="form-label">URL（複数入力で同時オープン）</label>
+              <div id="urls-list" class="urls-list"></div>
+              <button id="btn-add-url" class="btn-add-url" type="button">+ URL を追加</button>
+            </div>
+            <div class="form-actions">
+              <button id="btn-save-shortcut"   class="btn-primary"   type="button">保存</button>
+              <button id="btn-delete-shortcut" class="btn-danger"    type="button">削除</button>
+              <button id="btn-cancel-edit"     class="btn-secondary" type="button">キャンセル</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="newtab.js"></script>
+  </body>
+</html>

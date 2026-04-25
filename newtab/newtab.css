@@ -1,0 +1,355 @@
+/* =====================================================
+   変数・リセット
+   ===================================================== */
+:root {
+  --bg:          #0d1117;
+  --surface:     #161b22;
+  --border:      #30363d;
+  --text:        #e6edf3;
+  --muted:       #8b949e;
+  --hint:        #388bfd;
+  --hint-soft:   #1c2d4a;
+  --hint-border: #2958a4;
+  --hint-filled: #cae8ff;
+  --sc:          #3fb950;
+  --sc-soft:     #1a2f1e;
+  --sc-border:   #2d6a32;
+  --sc-filled:   #aff5b4;
+  --empty:       #21262d;
+  --empty-text:  #484f58;
+  --accent:      #58a6ff;
+  --danger:      #f85149;
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Yu Gothic UI", "Segoe UI", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-size: 14px;
+}
+
+/* フォーカスアンカー: 不可視 */
+#focus-anchor {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  outline: none;
+}
+
+/* =====================================================
+   ページレイアウト
+   ===================================================== */
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* =====================================================
+   ヘッダー（ブランド＋検索フォーム）
+   ===================================================== */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* 検索フォーム（右上に配置） */
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.search-input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 13px;
+  padding: 5px 10px;
+  width: 220px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.search-input::placeholder { color: var(--muted); }
+.search-input:focus { border-color: var(--accent); }
+
+/* WebKit のネイティブキャンセルボタンを非表示 */
+.search-input::-webkit-search-cancel-button { display: none; }
+
+.search-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: 14px;
+  padding: 5px 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.search-btn:hover { border-color: var(--accent); color: var(--text); }
+
+/* =====================================================
+   キーボードレイアウト
+   ===================================================== */
+.keyboard-section { display: flex; flex-direction: column; gap: 12px; }
+
+.keyboard-layout  { display: flex; flex-direction: column; gap: 6px; }
+
+.key-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+/* 各キーキャップ */
+.key-cap {
+  position: relative;
+  width: 76px;
+  min-height: 64px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--empty);
+  padding: 6px 6px 4px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  transition: border-color 0.12s, background 0.12s, transform 0.08s;
+  overflow: hidden;
+  user-select: none;
+}
+
+.key-cap:hover  { transform: translateY(-2px); border-color: var(--accent); }
+.key-cap:active { transform: translateY(0); }
+
+/* キーラベル（物理キー文字） */
+.key-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1;
+  min-width: 14px;
+}
+
+/* 説明テキスト */
+.key-desc {
+  font-size: 10px;
+  line-height: 1.3;
+  word-break: break-all;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+/* ヒントキー（Q〜P）: 青系 */
+.key-hint.key--filled {
+  border-color: var(--hint-border);
+  background: var(--hint-soft);
+}
+
+.key-hint.key--filled .key-label { color: var(--hint); }
+.key-hint.key--filled .key-desc  { color: var(--hint-filled); }
+
+.key-hint.key--empty {
+  border-color: var(--border);
+  background: var(--empty);
+  opacity: 0.55;
+}
+
+/* カスタムショートカットキー: 緑系 */
+.key-shortcut.key--filled {
+  border-color: var(--sc-border);
+  background: var(--sc-soft);
+}
+
+.key-shortcut.key--filled .key-label { color: var(--sc); }
+.key-shortcut.key--filled .key-desc  { color: var(--sc-filled); }
+
+.key-shortcut.key--empty .key-label  { color: var(--empty-text); }
+.key-shortcut.key--empty .key-plus   { color: var(--empty-text); font-size: 16px; }
+
+/* ファビコン */
+.key-favicon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+/* 複数URLバッジ */
+.key-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 9px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  padding: 1px 4px;
+  color: var(--muted);
+}
+
+/* 編集モード: クリック可能であることを強調 */
+.keyboard--edit-mode .key-shortcut {
+  border-style: dashed;
+  opacity: 0.85;
+}
+
+.keyboard--edit-mode .key-shortcut:hover { opacity: 1; border-color: var(--sc); }
+
+/* =====================================================
+   凡例・編集ボタン
+   ===================================================== */
+.keyboard-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.legend-hint     { color: var(--hint); }
+.legend-shortcut { color: var(--sc); }
+
+.btn-edit-mode {
+  margin-left: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: border-color 0.12s, color 0.12s;
+}
+
+.btn-edit-mode:hover { border-color: var(--accent); color: var(--text); }
+
+.btn-edit-mode--active {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* =====================================================
+   設定パネル
+   ===================================================== */
+.edit-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 20px;
+}
+
+.edit-panel-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.edit-key-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #000;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.edit-form    { display: flex; flex-direction: column; gap: 14px; }
+.form-row     { display: flex; flex-direction: column; gap: 6px; }
+.form-label   { font-size: 12px; color: var(--muted); }
+
+.form-input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 13px;
+  padding: 7px 10px;
+  outline: none;
+  transition: border-color 0.12s;
+}
+
+.form-input:focus { border-color: var(--accent); }
+
+.urls-list  { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
+
+.url-entry {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.url-entry .form-input { flex: 1; }
+
+.btn-url-remove {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: 12px;
+  padding: 5px 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.12s, color 0.12s;
+}
+
+.btn-url-remove:hover { border-color: var(--danger); color: var(--danger); }
+
+.btn-add-url {
+  background: transparent;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: 12px;
+  padding: 6px 12px;
+  cursor: pointer;
+  width: 100%;
+  transition: border-color 0.12s, color 0.12s;
+}
+
+.btn-add-url:hover { border-color: var(--accent); color: var(--text); }
+
+.form-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.btn-primary, .btn-danger, .btn-secondary {
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: opacity 0.12s;
+}
+
+.btn-primary   { background: var(--accent); color: #000; border: none; font-weight: 600; }
+.btn-danger    { background: transparent; border: 1px solid var(--danger);  color: var(--danger); }
+.btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+
+.btn-primary:hover,
+.btn-danger:hover,
+.btn-secondary:hover { opacity: 0.8; }
